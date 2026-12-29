@@ -135,7 +135,7 @@ private final class SizeSlider: NSStackView {
     }
 }
 
-private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataSource, NSTableViewDelegate {
+private final class Jiyusaeso: NSObject, NSApplicationDelegate, NSTableViewDataSource, NSTableViewDelegate {
     private var store: PhotoStore?
     private var statusItem: NSStatusItem?
     private let table = NSTableView()
@@ -170,7 +170,7 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
     private var sizePercent = 50
     private var previewWork: DispatchWorkItem?
     private var previewRevision = 0
-    private let previewQueue = DispatchQueue(label: "EdgePhoto.preview", qos: .userInitiated)
+    private let previewQueue = DispatchQueue(label: "Jiyusaeso.preview", qos: .userInitiated)
     private var edgeScreen: NSScreen?
     private var picker: NSOpenPanel?
 
@@ -190,11 +190,11 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
         }
 
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "photo.on.rectangle", accessibilityDescription: "EdgePhoto")
+        item.button?.image = NSImage(systemSymbolName: "photo.on.rectangle", accessibilityDescription: "Jiyusaeso")
         let menu = NSMenu()
         menu.addItem(withTitle: "이미지 관리…", action: #selector(openManager), keyEquivalent: "")
         menu.addItem(.separator())
-        menu.addItem(withTitle: "EdgePhoto 종료", action: #selector(quit), keyEquivalent: "q")
+        menu.addItem(withTitle: "Jiyusaeso 종료", action: #selector(quit), keyEquivalent: "q")
         for entry in menu.items { entry.target = self }
         item.menu = menu
         statusItem = item
@@ -269,7 +269,7 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
             backing: .buffered, defer: true
         )
         configure(panel)
-        panel.title = "EdgePhoto · 이미지 패널"
+        panel.title = "Jiyusaeso · 이미지 패널"
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 1)
         panel.backgroundColor = .clear
 
@@ -292,7 +292,7 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
         let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 28, height: 28),
                             styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
         configure(panel)
-        panel.title = "EdgePhoto · 사진 고정"
+        panel.title = "Jiyusaeso · 사진 고정"
         panel.backgroundColor = .clear
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 3)
         lockButton.target = self
@@ -348,7 +348,7 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
             backing: .buffered, defer: true
         )
         configure(panel)
-        panel.title = "EdgePhoto · 사진 탭"
+        panel.title = "Jiyusaeso · 사진 탭"
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 3)
         panel.backgroundColor = .clear
 
@@ -680,7 +680,7 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false
         )
-        window.title = "EdgePhoto · 이미지 관리"
+        window.title = "Jiyusaeso · 이미지 관리"
         window.minSize = NSSize(width: 400, height: 270)
         window.isReleasedWhenClosed = false
         window.center()
@@ -818,7 +818,7 @@ private final class EdgePhoto: NSObject, NSApplicationDelegate, NSTableViewDataS
 }
 
 let app = NSApplication.shared
-private let delegate = EdgePhoto()
+private let delegate = Jiyusaeso()
 app.delegate = delegate
 app.setActivationPolicy(.accessory)
 app.run()
